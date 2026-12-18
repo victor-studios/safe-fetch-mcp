@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "description": "An MCP fetch server that refuses private, loopback and cloud-metadata addresses at every redirect hop. Drop-in for the common fetch tools.",
   "license": "Apache-2.0",
-  "author": "Victor Studios (https://vstd.io)",
+  "author": {
+    "name": "Salman Ali (Victor)",
+    "url": "https://vstd.si/salman-ali"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/victor-studios/safe-fetch-mcp.git"
