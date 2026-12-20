@@ -1,5 +1,9 @@
 # safe-fetch-mcp
 
+[![CI](https://github.com/victor-studios/safe-fetch-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/victor-studios/safe-fetch-mcp/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/victor-studios/safe-fetch-mcp/badge)](https://scorecard.dev/viewer/?uri=github.com/victor-studios/safe-fetch-mcp)
+
 An MCP fetch server for AI agents that **will not fetch your internal network**. It has the same `fetch` tool as the reference MCP fetch server, the same arguments and the same output. Every request, and every redirect hop, is refused unless it goes to a public internet address.
 
 ```sh
@@ -199,6 +203,10 @@ import { createServer, startHttpServer } from "@victor-studios/safe-fetch-mcp";
 const { server } = createServer({ allowedHosts: ["docs.example.com"], compatTools: true });
 // await server.connect(yourTransport);
 ```
+
+## Related
+
+[safe-redirect-check](https://github.com/victor-studios/safe-redirect-check) (the SSRF-safe fetch this server uses); [site-door](https://github.com/victor-studios/site-door) (let agents call your own backend safely).
 
 ## Contributing
 
