@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-20
+
+### Added
+
+- `mcpName` in `package.json` (`io.github.victor-studios/safe-fetch-mcp`), so the package can be listed in the official MCP Registry. The server reports version 0.1.1; no other changes.
+
 ## [0.1.0] - 2026-12-18
 
 ### Added
@@ -16,5 +22,6 @@ All notable changes to this project are documented here. The format follows [Kee
 - robots.txt check for fetches the model starts.
 - stdio and stateless streamable HTTP transports, with `Host` and `Origin` checks and an optional bearer token.
 
-[Unreleased]: https://github.com/victor-studios/safe-fetch-mcp/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/victor-studios/safe-fetch-mcp/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/victor-studios/safe-fetch-mcp/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/victor-studios/safe-fetch-mcp/releases/tag/v0.1.0

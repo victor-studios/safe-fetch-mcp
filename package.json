@@ -1,6 +1,7 @@
 {
   "name": "@victor-studios/safe-fetch-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.victor-studios/safe-fetch-mcp",
   "description": "An MCP fetch server that refuses private, loopback and cloud-metadata addresses at every redirect hop. Drop-in for the common fetch tools.",
   "license": "Apache-2.0",
   "author": {
