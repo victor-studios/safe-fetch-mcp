@@ -79,6 +79,43 @@ describe("robots.txt", () => {
   it("compares percent-escapes of unreserved characters as equal", () => {
     expect(isAllowedByRobots("User-agent: *\nDisallow: /~joe", url("/%7Ejoe/x"), tokens)).toBe(false);
   });
+
+  it.each([
+    ["/café/", "/café/menu"],
+    ["/caf%c3%a9/", "/café/menu"],
+    ["/my folder/", "/my folder/a"],
+    ["/a?q='x'", "/a?q='x'"],
+    ["/a$b", "/a$b/c"],
+    ["/a%2Ab", "/a*b"],
+    ["/a*b$", "/a*b"],
+  ])("matches the rule %s to the path %s in either spelling", (rule, path) => {
+    expect(isAllowedByRobots(`User-agent: *\nDisallow: ${rule}`, url(path), tokens)).toBe(false);
+  });
+
+  it("does not read %2A in a rule as a wildcard", () => {
+    expect(isAllowedByRobots("User-agent: *\nDisallow: /a%2Ab", url("/axb"), tokens)).toBe(true);
+  });
+
+  it.each(["Crawl-delay: 5", "Sitemap: https://site.example/sitemap.xml"])(
+    "keeps a list of user-agent lines together around %s",
+    (line) => {
+      const txt = `User-agent: safe-fetch-mcp\n${line}\nUser-agent: other\nDisallow: /\n`;
+      expect(isAllowedByRobots(txt, url("/a"), tokens)).toBe(false);
+    },
+  );
+
+  it("does not let an anchored rule use the same text twice", () => {
+    const txt = "User-agent: *\nDisallow: /ab*ba$\n";
+    expect(isAllowedByRobots(txt, url("/aba"), tokens)).toBe(true);
+    expect(isAllowedByRobots(txt, url("/abba"), tokens)).toBe(false);
+  });
+
+  it("answers at once for a rule with many wildcards", () => {
+    const txt = `User-agent: *\nDisallow: /${"*a".repeat(30)}*b\n`;
+    const start = performance.now();
+    expect(isAllowedByRobots(txt, url(`/${"a".repeat(2000)}`), tokens)).toBe(true);
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
 });
 
 describe("HTML conversion", () => {

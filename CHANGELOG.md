@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+
+- robots.txt: a rule with many `*` wildcards could keep the server busy for minutes. Rules are now matched without backtracking.
+- robots.txt: rules written with characters that a URL percent-encodes, such as `Disallow: /café/`, were ignored.
+- robots.txt: a `Crawl-delay` or `Sitemap` line between two `User-agent` lines split the group, so the rules did not apply to the first agent.
+
 ## [0.1.1] - 2026-12-20
 
 ### Added
